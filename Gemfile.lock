@@ -45,7 +45,7 @@ GEM
       jekyll (>= 3.0, < 5.0)
     jekyll-feed (0.18.0)
       jekyll (>= 3.7, < 5.0)
-    jekyll-markly (0.1.1)
+    jekyll-markly (0.1.2)
       jekyll (>= 4.0)
       markly (>= 0.17)
       rouge (>= 3.0)
@@ -129,7 +129,7 @@ CHECKSUMS
   jekyll (4.4.1) sha256=4c1144d857a5b2b80d45b8cf5138289579a9f8136aadfa6dd684b31fe2bc18c1
   jekyll-default-layout (0.2.1) sha256=358af41f82ce8da7abcdec820831afaea990f1a31eda8c5e6b393b4e1a2485fd
   jekyll-feed (0.18.0) sha256=8e6829f455b8764a8fa1bbb198d0ebb3525128dacc6ffe9d15f4df7388bc3647
-  jekyll-markly (0.1.1) sha256=cbdd83418feb977af039ff3d54f0cb9a7c71f09ba59243bf80dd183bb8daa2ea
+  jekyll-markly (0.1.2) sha256=8e8c6052c58f024f32ca252ba969fb9ad38f5c06145b0cda773a15db19de18ec
   jekyll-sass-converter (3.1.0) sha256=83925d84f1d134410c11d0c6643b0093e82e3a3cf127e90757a85294a3862443
   jekyll-seo-tag (2.9.1) sha256=ed5c757a091048b6ef9109f856f84a29beaeb70f531ba5775a5e92129a28093e
   jekyll-watch (2.2.1) sha256=bc44ed43f5e0a552836245a54dbff3ea7421ecc2856707e8a1ee203a8387a7e1
