@@ -1,13 +1,13 @@
 ---
 layout: default
 ---
-<header>
+<nav>
   <h1>
     <a href="/">{{ site.short_title }}</a>
     /
-    <a href="/blog" class="active">talks</a>
+    <a href="/talks" class="active">talks</a>
   </h1>
-</header>
+</nav>
 <main>
   {% for talk in site.talks reversed %}
     {% assign this_year = talk.date | date: "%Y" %}
