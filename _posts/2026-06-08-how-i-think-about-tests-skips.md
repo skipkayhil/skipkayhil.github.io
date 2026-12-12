@@ -38,7 +38,7 @@ class SkipTest < Minitest::Test
 end
 ```
 
-```console
+```console?prompt=$&comments=false
 $ ruby test.rb
 Run options: --seed 9367
 
