@@ -2,6 +2,14 @@
 layout: default
 ---
 <style>
+header {
+  margin-bottom: 2rem;
+}
+header > h1 {
+  line-height: 1;
+  margin: 2.5rem 0 .375rem 0;
+}
+
 blockquote {
   margin: 0;
   border-left: 4px solid #404040;
@@ -195,9 +203,9 @@ div.highlighter-rouge {
   <header>
     <h1>{{ page.title | escape }}</h1>
     {%- assign date_format = "%B %-d, %Y" -%}
-    <em><time datetime="{{ page.date | date_to_xmlschema }}">
+    <time datetime="{{ page.date | date_to_xmlschema }}">
       {{ page.date | date: date_format }}
-      </time></em>
+    </time>
   </header>
   <article>
     {{ content }}
