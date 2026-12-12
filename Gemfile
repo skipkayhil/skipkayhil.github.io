@@ -21,6 +21,8 @@ group :jekyll_plugins do
   gem "jekyll-seo-tag"
 end
 
+gem "bigdecimal" # liquid 4 has an undeclared dependency
+
 gem "webrick"
 
 # Windows and JRuby does not include zoneinfo files, so bundle the tzinfo-data gem
