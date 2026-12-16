@@ -207,10 +207,12 @@ additional _bytes_ to construct its value, it `read`s additional _values_ to
 populate the Array.
 
 And that's basically it! Or at least, those are the different types of types
-that I've implemented in `picopack` so far. In total, `MessagePack` has 255
-built-in types, and the rest of the to-be-implemented types are different
+that I've implemented in `picopack` so far. In total, `MessagePack` has [255
+built-in types][], and the rest of the to-be-implemented types are different
 combinations of lengths (`fixint`, `int 8`, ..., `int 64`) and types (`bin`,
 `ext`, `float`).
+
+[255 built-in types]: https://github.com/msgpack/msgpack/blob/8aa09e2a6a9180a49fc62ecfefe149f063cc5e4b/spec.md
 
 I would eventually like to implement the rest of the types, but I stopped after
 implementing enough[^4] to de-serialize an Active Record model dumped with
@@ -268,7 +270,7 @@ anything since I last touched the repo eight months ago. With Ruby 4.1 coming
 soon with an improved YJIT and ZJIT, maybe these numbers will improve for free? 
 
 Anyways, I hope you enjoyed unpacking the `MessagePack` format with me, happy
-shipmas 🎄
+Shipmas 🎄
 
 ---
 
