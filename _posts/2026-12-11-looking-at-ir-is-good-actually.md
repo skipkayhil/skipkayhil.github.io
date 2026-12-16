@@ -104,7 +104,7 @@ def dot_equal_p(x) = true.equal?(x)
 And here is the interpreter's bytecode for the two methods:
 
 <!-- mark_lines="9 17" -->
-```
+```console?prompt=$
 $ ruby --dump=insns ~/tmp/eq.rb
 ... skipping the main method ...
 
