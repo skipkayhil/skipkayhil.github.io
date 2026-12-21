@@ -51,36 +51,7 @@ background-color: #002b36; color: #93a1a1;
 </style>
 <figure>
 
-<pre class="solarized">
-<span class="TSVariable"><span class="TSFunction"><span class="TSInclude">require</span></span></span> <span class="TSString">&quot;</span><span class="TSString">gem</span><span class="TSString">&quot;</span>
-
-<span class="TSVariable">string</span> <span class="TSOperator">=</span> <span class="TSString">&quot;</span><span class="TSString">base16</span><span class="TSString">&quot;</span>
-<span class="TSVariable">symbol</span> <span class="TSOperator">=</span> <span class="TSSymbol">:base16</span>
-<span class="TSVariable">fixnum</span> <span class="TSOperator">=</span> <span class="TSNumber">0</span>
-<span class="TSVariable">float</span>  <span class="TSOperator">=</span> <span class="TSFloat">0.00</span>
-<span class="TSVariable">array</span>  <span class="TSOperator">=</span> <span class="TSConstant"><span class="TSType"><span class="TSType">Array</span></span></span><span class="TSPunctDelimiter">.</span><span class="TSVariable"><span class="TSFunction">new</span></span>
-<span class="TSVariable">array</span>  <span class="TSOperator">=</span> <span class="TSPunctBracket">[</span><span class="TSString">'</span><span class="TSString">chris</span><span class="TSString">'</span><span class="TSPunctDelimiter">,</span> <span class="TSNumber">85</span><span class="TSPunctBracket">]</span>
-<span class="TSVariable">hash</span>   <span class="TSOperator">=</span> <span class="TSPunctBracket">{</span><span class="TSString">&quot;</span><span class="TSString">test</span><span class="TSString">&quot;</span> <span class="TSOperator">=&gt;</span> <span class="TSString">&quot;</span><span class="TSString">test</span><span class="TSString">&quot;</span><span class="TSPunctBracket">}</span>
-<span class="TSVariable">regexp</span> <span class="TSOperator">=</span> <span class="TSOperator"><span class="TSPunctBracket">/</span></span><span class="TSString"><span class="TSStringRegex">[abc]</span></span><span class="TSOperator"><span class="TSPunctBracket">/</span></span>
-
-<span class="TSComment"><span class="-spell"><span class="TSComment"># This is a comment</span></span></span>
-<span class="TSKeyword">class</span> <span class="TSConstant"><span class="TSType"><span class="TSType">Person</span></span></span>
-  
-  <span class="TSVariable"><span class="TSFunction"><span class="TSFuncBuiltin">attr_accessor</span></span></span> <span class="TSSymbol">:name</span>
-  
-  <span class="TSKeywordFunction">def</span> <span class="TSVariable"><span class="TSFunction">initialize</span></span><span class="TSPunctBracket">(</span><span class="TSVariable"><span class="TSParameter">attributes</span></span> <span class="TSOperator">=</span> <span class="TSPunctBracket">{</span><span class="TSPunctBracket">}</span><span class="TSPunctBracket">)</span>
-    <span class="TSField">@name</span> <span class="TSOperator">=</span> <span class="TSVariable">attributes</span><span class="TSPunctBracket">[</span><span class="TSSymbol">:name</span><span class="TSPunctBracket">]</span>
-  <span class="TSKeyword"><span class="TSKeywordFunction">end</span></span>
-  
-  <span class="TSKeywordFunction">def</span> <span class="TSVariableBuiltin">self</span><span class="TSPunctDelimiter">.</span><span class="TSVariable"><span class="TSFunction">greet</span></span>
-    <span class="TSString">&quot;</span><span class="TSString">hello</span><span class="TSString">&quot;</span>
-  <span class="TSKeyword">end</span>
-<span class="TSKeyword">end</span>
-
-<span class="TSVariable">person1</span> <span class="TSOperator">=</span> <span class="TSConstant"><span class="TSType"><span class="TSType">Person</span></span></span><span class="TSPunctDelimiter">.</span><span class="TSVariable"><span class="TSFunction">new</span></span><span class="TSPunctBracket">(</span><span class="TSSymbol">:name</span> <span class="TSOperator">=&gt;</span> <span class="TSString">&quot;</span><span class="TSString">Chris</span><span class="TSString">&quot;</span><span class="TSPunctBracket">)</span>
-<span class="TSVariable"><span class="TSFunction">print</span></span> <span class="TSConstant"><span class="TSType"><span class="TSType">Person</span></span></span><span class="TSPunctDelimiter">::</span><span class="TSVariable"><span class="TSFunction">greet</span></span><span class="TSPunctDelimiter">,</span> <span class="TSString">&quot;</span><span class="TSString"> </span><span class="TSString">&quot;</span><span class="TSPunctDelimiter">,</span> <span class="TSVariable">person1</span><span class="TSPunctDelimiter">.</span><span class="TSVariable"><span class="TSFunction">name</span></span><span class="TSPunctDelimiter">,</span> <span class="TSString">&quot;</span><span class="TSStringEscape">\n</span><span class="TSString">&quot;</span>
-<span class="TSVariable"><span class="TSFunction">puts</span></span> <span class="TSString">&quot;</span><span class="TSString">another </span><span class="TSPunctSpecial">#{</span><span class="TSConstant"><span class="TSType"><span class="TSType">Person</span></span></span><span class="TSPunctDelimiter">::</span><span class="TSVariable"><span class="TSFunction">greet</span></span><span class="TSPunctBracket"><span class="TSPunctSpecial">}</span></span><span class="TSString"> </span><span class="TSPunctSpecial">#{</span><span class="TSVariable">person1</span><span class="TSPunctDelimiter">.</span><span class="TSVariable"><span class="TSFunction">name</span></span><span class="TSPunctBracket"><span class="TSPunctSpecial">}</span></span><span class="TSString">&quot;</span>
-</pre>
+{% include 2026-12-rrethy-base16-preview.html theme="solarized" %}
 
 <figcaption>
 
@@ -143,36 +114,7 @@ background-color: #263238; color: #cdd3de;
 </style>
 <figure>
 
-<pre class="materia">
-<span class="TSVariable"><span class="TSFunction"><span class="TSInclude">require</span></span></span> <span class="TSString">&quot;</span><span class="TSString">gem</span><span class="TSString">&quot;</span>
-
-<span class="TSVariable">string</span> <span class="TSOperator">=</span> <span class="TSString">&quot;</span><span class="TSString">base16</span><span class="TSString">&quot;</span>
-<span class="TSVariable">symbol</span> <span class="TSOperator">=</span> <span class="TSSymbol">:base16</span>
-<span class="TSVariable">fixnum</span> <span class="TSOperator">=</span> <span class="TSNumber">0</span>
-<span class="TSVariable">float</span>  <span class="TSOperator">=</span> <span class="TSFloat">0.00</span>
-<span class="TSVariable">array</span>  <span class="TSOperator">=</span> <span class="TSConstant"><span class="TSType"><span class="TSType">Array</span></span></span><span class="TSPunctDelimiter">.</span><span class="TSVariable"><span class="TSFunction">new</span></span>
-<span class="TSVariable">array</span>  <span class="TSOperator">=</span> <span class="TSPunctBracket">[</span><span class="TSString">'</span><span class="TSString">chris</span><span class="TSString">'</span><span class="TSPunctDelimiter">,</span> <span class="TSNumber">85</span><span class="TSPunctBracket">]</span>
-<span class="TSVariable">hash</span>   <span class="TSOperator">=</span> <span class="TSPunctBracket">{</span><span class="TSString">&quot;</span><span class="TSString">test</span><span class="TSString">&quot;</span> <span class="TSOperator">=&gt;</span> <span class="TSString">&quot;</span><span class="TSString">test</span><span class="TSString">&quot;</span><span class="TSPunctBracket">}</span>
-<span class="TSVariable">regexp</span> <span class="TSOperator">=</span> <span class="TSOperator"><span class="TSPunctBracket">/</span></span><span class="TSString"><span class="TSStringRegex">[abc]</span></span><span class="TSOperator"><span class="TSPunctBracket">/</span></span>
-
-<span class="TSComment"><span class="-spell"><span class="TSComment"># This is a comment</span></span></span>
-<span class="TSKeyword">class</span> <span class="TSConstant"><span class="TSType"><span class="TSType">Person</span></span></span>
-  
-  <span class="TSVariable"><span class="TSFunction"><span class="TSFuncBuiltin">attr_accessor</span></span></span> <span class="TSSymbol">:name</span>
-  
-  <span class="TSKeywordFunction">def</span> <span class="TSVariable"><span class="TSFunction">initialize</span></span><span class="TSPunctBracket">(</span><span class="TSVariable"><span class="TSParameter">attributes</span></span> <span class="TSOperator">=</span> <span class="TSPunctBracket">{</span><span class="TSPunctBracket">}</span><span class="TSPunctBracket">)</span>
-    <span class="TSField">@name</span> <span class="TSOperator">=</span> <span class="TSVariable">attributes</span><span class="TSPunctBracket">[</span><span class="TSSymbol">:name</span><span class="TSPunctBracket">]</span>
-  <span class="TSKeyword"><span class="TSKeywordFunction">end</span></span>
-  
-  <span class="TSKeywordFunction">def</span> <span class="TSVariableBuiltin">self</span><span class="TSPunctDelimiter">.</span><span class="TSVariable"><span class="TSFunction">greet</span></span>
-    <span class="TSString">&quot;</span><span class="TSString">hello</span><span class="TSString">&quot;</span>
-  <span class="TSKeyword">end</span>
-<span class="TSKeyword">end</span>
-
-<span class="TSVariable">person1</span> <span class="TSOperator">=</span> <span class="TSConstant"><span class="TSType"><span class="TSType">Person</span></span></span><span class="TSPunctDelimiter">.</span><span class="TSVariable"><span class="TSFunction">new</span></span><span class="TSPunctBracket">(</span><span class="TSSymbol">:name</span> <span class="TSOperator">=&gt;</span> <span class="TSString">&quot;</span><span class="TSString">Chris</span><span class="TSString">&quot;</span><span class="TSPunctBracket">)</span>
-<span class="TSVariable"><span class="TSFunction">print</span></span> <span class="TSConstant"><span class="TSType"><span class="TSType">Person</span></span></span><span class="TSPunctDelimiter">::</span><span class="TSVariable"><span class="TSFunction">greet</span></span><span class="TSPunctDelimiter">,</span> <span class="TSString">&quot;</span><span class="TSString"> </span><span class="TSString">&quot;</span><span class="TSPunctDelimiter">,</span> <span class="TSVariable">person1</span><span class="TSPunctDelimiter">.</span><span class="TSVariable"><span class="TSFunction">name</span></span><span class="TSPunctDelimiter">,</span> <span class="TSString">&quot;</span><span class="TSStringEscape">\n</span><span class="TSString">&quot;</span>
-<span class="TSVariable"><span class="TSFunction">puts</span></span> <span class="TSString">&quot;</span><span class="TSString">another </span><span class="TSPunctSpecial">#{</span><span class="TSConstant"><span class="TSType"><span class="TSType">Person</span></span></span><span class="TSPunctDelimiter">::</span><span class="TSVariable"><span class="TSFunction">greet</span></span><span class="TSPunctBracket"><span class="TSPunctSpecial">}</span></span><span class="TSString"> </span><span class="TSPunctSpecial">#{</span><span class="TSVariable">person1</span><span class="TSPunctDelimiter">.</span><span class="TSVariable"><span class="TSFunction">name</span></span><span class="TSPunctBracket"><span class="TSPunctSpecial">}</span></span><span class="TSString">&quot;</span>
-</pre>
+{% include 2026-12-rrethy-base16-preview.html theme="materia" %}
 
 <figcaption>
 
@@ -251,36 +193,7 @@ background-color: #2b2e3b; color: #cacedf;
 </style>
 <figure>
 
-<pre class="harmonic-evil">
-<span class="TSVariable"><span class="TSFunction"><span class="TSInclude">require</span></span></span> <span class="TSString">&quot;</span><span class="TSString">gem</span><span class="TSString">&quot;</span>
-
-<span class="TSVariable">string</span> <span class="TSOperator">=</span> <span class="TSString">&quot;</span><span class="TSString">base16</span><span class="TSString">&quot;</span>
-<span class="TSVariable">symbol</span> <span class="TSOperator">=</span> <span class="TSSymbol">:base16</span>
-<span class="TSVariable">fixnum</span> <span class="TSOperator">=</span> <span class="TSNumber">0</span>
-<span class="TSVariable">float</span>  <span class="TSOperator">=</span> <span class="TSFloat">0.00</span>
-<span class="TSVariable">array</span>  <span class="TSOperator">=</span> <span class="TSConstant"><span class="TSType"><span class="TSType">Array</span></span></span><span class="TSPunctDelimiter">.</span><span class="TSVariable"><span class="TSFunction">new</span></span>
-<span class="TSVariable">array</span>  <span class="TSOperator">=</span> <span class="TSPunctBracket">[</span><span class="TSString">'</span><span class="TSString">chris</span><span class="TSString">'</span><span class="TSPunctDelimiter">,</span> <span class="TSNumber">85</span><span class="TSPunctBracket">]</span>
-<span class="TSVariable">hash</span>   <span class="TSOperator">=</span> <span class="TSPunctBracket">{</span><span class="TSString">&quot;</span><span class="TSString">test</span><span class="TSString">&quot;</span> <span class="TSOperator">=&gt;</span> <span class="TSString">&quot;</span><span class="TSString">test</span><span class="TSString">&quot;</span><span class="TSPunctBracket">}</span>
-<span class="TSVariable">regexp</span> <span class="TSOperator">=</span> <span class="TSOperator"><span class="TSPunctBracket">/</span></span><span class="TSString"><span class="TSStringRegex">[abc]</span></span><span class="TSOperator"><span class="TSPunctBracket">/</span></span>
-
-<span class="TSComment"><span class="-spell"><span class="TSComment"># This is a comment</span></span></span>
-<span class="TSKeyword">class</span> <span class="TSConstant"><span class="TSType"><span class="TSType">Person</span></span></span>
-  
-  <span class="TSVariable"><span class="TSFunction"><span class="TSFuncBuiltin">attr_accessor</span></span></span> <span class="TSSymbol">:name</span>
-  
-  <span class="TSKeywordFunction">def</span> <span class="TSVariable"><span class="TSFunction">initialize</span></span><span class="TSPunctBracket">(</span><span class="TSVariable"><span class="TSParameter">attributes</span></span> <span class="TSOperator">=</span> <span class="TSPunctBracket">{</span><span class="TSPunctBracket">}</span><span class="TSPunctBracket">)</span>
-    <span class="TSField">@name</span> <span class="TSOperator">=</span> <span class="TSVariable">attributes</span><span class="TSPunctBracket">[</span><span class="TSSymbol">:name</span><span class="TSPunctBracket">]</span>
-  <span class="TSKeyword"><span class="TSKeywordFunction">end</span></span>
-  
-  <span class="TSKeywordFunction">def</span> <span class="TSVariableBuiltin">self</span><span class="TSPunctDelimiter">.</span><span class="TSVariable"><span class="TSFunction">greet</span></span>
-    <span class="TSString">&quot;</span><span class="TSString">hello</span><span class="TSString">&quot;</span>
-  <span class="TSKeyword">end</span>
-<span class="TSKeyword">end</span>
-
-<span class="TSVariable">person1</span> <span class="TSOperator">=</span> <span class="TSConstant"><span class="TSType"><span class="TSType">Person</span></span></span><span class="TSPunctDelimiter">.</span><span class="TSVariable"><span class="TSFunction">new</span></span><span class="TSPunctBracket">(</span><span class="TSSymbol">:name</span> <span class="TSOperator">=&gt;</span> <span class="TSString">&quot;</span><span class="TSString">Chris</span><span class="TSString">&quot;</span><span class="TSPunctBracket">)</span>
-<span class="TSVariable"><span class="TSFunction">print</span></span> <span class="TSConstant"><span class="TSType"><span class="TSType">Person</span></span></span><span class="TSPunctDelimiter">::</span><span class="TSVariable"><span class="TSFunction">greet</span></span><span class="TSPunctDelimiter">,</span> <span class="TSString">&quot;</span><span class="TSString"> </span><span class="TSString">&quot;</span><span class="TSPunctDelimiter">,</span> <span class="TSVariable">person1</span><span class="TSPunctDelimiter">.</span><span class="TSVariable"><span class="TSFunction">name</span></span><span class="TSPunctDelimiter">,</span> <span class="TSString">&quot;</span><span class="TSStringEscape">\n</span><span class="TSString">&quot;</span>
-<span class="TSVariable"><span class="TSFunction">puts</span></span> <span class="TSString">&quot;</span><span class="TSString">another </span><span class="TSPunctSpecial">#{</span><span class="TSConstant"><span class="TSType"><span class="TSType">Person</span></span></span><span class="TSPunctDelimiter">::</span><span class="TSVariable"><span class="TSFunction">greet</span></span><span class="TSPunctBracket"><span class="TSPunctSpecial">}</span></span><span class="TSString"> </span><span class="TSPunctSpecial">#{</span><span class="TSVariable">person1</span><span class="TSPunctDelimiter">.</span><span class="TSVariable"><span class="TSFunction">name</span></span><span class="TSPunctBracket"><span class="TSPunctSpecial">}</span></span><span class="TSString">&quot;</span>
-</pre>
+{% include 2026-12-rrethy-base16-preview.html theme="harmonic-evil" %}
 
 <figcaption>
 
