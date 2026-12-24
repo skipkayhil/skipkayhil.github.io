@@ -1,0 +1,450 @@
+:root {
+  color-scheme: dark;
+  /* Harmonic Evil by skipkayhil. The workspace stays fixed while editing. */
+  --base00: #2b2e3b;
+  --base01: #474a58;
+  --base02: #666978;
+  --base03: #808393;
+  --base04: #b5b9ca;
+  --base05: #cacedf;
+  --base06: #dfe3f4;
+  --base07: #f0f3ff;
+  --base08: #fc8083;
+  --base0B: #a9c470;
+  --base0D: #9fd5fc;
+  --base0E: #afb5ff;
+
+  --inset: 16px;
+  --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  grid-template-columns: minmax(0, 1fr);
+  background: var(--base00);
+  color: var(--base05);
+  font: 1rem/1.5 var(--mono);
+}
+/* One workspace with shared dividers. No panel outlines or card gutters. */
+main {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: auto;
+  grid-auto-rows: 1fr;
+}
+.actions,
+.heading,
+.validation,
+h1 {
+  display: flex;
+  align-items: center;
+}
+header {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 16px;
+  min-height: 59px;
+  padding-inline: var(--inset);
+  border-bottom: 1px solid var(--base01);
+}
+h1,
+h2 {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.4;
+}
+h1 {
+  color: var(--base07);
+  font-size: 1.0625rem;
+  gap: 10px;
+  white-space: nowrap;
+}
+h1 svg {
+  width: 22px;
+  height: 22px;
+  fill: var(--base0E);
+}
+.spec {
+  justify-self: center;
+  color: var(--base0D);
+  font-size: 0.875rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.spec:hover {
+  text-decoration: underline;
+}
+.actions {
+  gap: 8px;
+}
+#reset {
+  justify-self: end;
+  padding-inline-end: 0;
+}
+button {
+  font: inherit;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  min-height: 36px;
+  padding: 0 6px;
+  font-size: 0.875rem;
+  color: var(--button-color, var(--base05));
+  white-space: nowrap;
+}
+button:hover:enabled {
+  color: var(--button-hover, var(--button-color, var(--base07)));
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.42;
+}
+:focus-visible:not(textarea) {
+  outline: 2px solid var(--base0E);
+  outline-offset: 2px;
+}
+svg {
+  height: 16px;
+  width: 16px;
+  flex: none;
+  fill: currentColor;
+}
+.primary,
+.heading .actions button {
+  --button-color: var(--base0E);
+  --button-hover: var(--base0D);
+}
+.primary {
+  font-weight: 700;
+}
+.icon-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+/* The palette is a single continuous strip, not a set of cards. */
+#palette {
+  grid-column: 1/-1;
+  margin: var(--inset);
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  outline: 1px solid var(--base01);
+}
+.swatch {
+  display: grid;
+  place-items: center;
+  color: var(--base07);
+  height: 34px;
+  background: var(--swatch, var(--base01));
+  font: 600 0.8125rem var(--mono);
+}
+.swatch[data-ink="dark"] {
+  color: var(--base00);
+}
+.swatch.low-contrast span {
+  color: var(--base07);
+  background: var(--base00);
+  padding: 1px 4px;
+}
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-top: 1px solid var(--base01);
+}
+.panel + .panel {
+  border-left: 1px solid var(--base01);
+}
+.heading {
+  padding: 0 var(--inset);
+  gap: 8px;
+  height: 44px;
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--base01);
+}
+.heading h2 {
+  flex-shrink: 0;
+  font-size: 0.9375rem;
+}
+.panel:has(textarea:focus) .heading h2 {
+  color: var(--base0E);
+}
+.editor {
+  --editor-padding-block: 12px;
+  --gutter-width: 40px;
+  font: 0.875rem/1.625 var(--mono);
+  display: flex;
+  padding-inline-start: var(--gutter-width);
+  position: relative;
+  flex: 1;
+  min-height: 280px;
+  overflow: hidden;
+}
+/* The active pane gets a slim accent rail, without changing its dimensions. */
+.editor:focus-within::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 2px;
+  z-index: 2;
+  pointer-events: none;
+  background: var(--base0E);
+}
+textarea,
+.numbers {
+  margin: 0;
+  white-space: pre;
+  font: inherit;
+}
+textarea {
+  flex: 1;
+  min-width: 0;
+  padding: var(--editor-padding-block) 12px var(--editor-padding-block) 8px;
+  overflow: auto;
+  tab-size: 2;
+  scrollbar-width: thin;
+  scrollbar-color: var(--base03) transparent;
+  border: 0;
+  resize: none;
+  background: transparent;
+  outline: none;
+  caret-color: var(--base07);
+  color: var(--base05);
+  z-index: 1;
+}
+textarea::selection {
+  background: color-mix(in srgb, var(--base0D) 32%, transparent);
+  color: var(--base07);
+}
+textarea::placeholder {
+  color: var(--base04);
+}
+.numbers,
+.editor[data-error]::before {
+  transform: translateY(var(--scroll-offset, 0px));
+  pointer-events: none;
+}
+.numbers {
+  position: absolute;
+  inset: 0 auto auto 0;
+  overflow: hidden;
+  width: var(--gutter-width);
+  text-align: right;
+  padding: var(--editor-padding-block) 4px var(--editor-padding-block) 0;
+  color: var(--base03);
+  background: var(--base00);
+}
+.editor[data-error]::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: calc(var(--editor-padding-block) + var(--line-index, 0) * 1lh);
+  height: 1lh;
+  background: color-mix(in srgb, var(--base08) 13%, transparent);
+}
+.numbers[data-error-line]::after {
+  content: attr(data-error-line);
+  position: absolute;
+  inset-inline: 0;
+  top: calc(var(--editor-padding-block) + var(--line-index) * 1lh);
+  height: 1lh;
+  padding-inline-end: 4px;
+  color: var(--base08);
+  background: var(--base00);
+  font-weight: 700;
+}
+.validation {
+  justify-content: flex-end;
+  flex: 1;
+  min-width: 0;
+  color: var(--base0B);
+}
+.validation > * {
+  display: none;
+}
+.panel:has(textarea[aria-invalid="false"]) .valid-status,
+.panel:has(textarea[aria-invalid="true"]) .diagnostic-button {
+  display: flex;
+  align-items: center;
+}
+.validation svg {
+  width: 15px;
+  height: 15px;
+}
+.validation-message {
+  min-width: 0;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.diagnostic-button {
+  max-width: 100%;
+  min-width: 0;
+  min-height: 32px;
+  padding: 0 2px;
+  justify-content: flex-start;
+  gap: 6px;
+  font-size: 0.8125rem;
+  --button-color: var(--base08);
+}
+.diagnostic-button:focus-visible {
+  outline-offset: -2px;
+}
+#diagnostic-message {
+  color: var(--base06);
+  font: 0.875rem/1.6 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 55dvh;
+  overflow: auto;
+  margin: 0 0 20px;
+}
+.heading .actions {
+  margin-left: auto;
+}
+.heading .actions button {
+  padding-inline: 4px;
+}
+dialog {
+  border: 1px solid var(--base02);
+  color: var(--base05);
+  background: var(--base00);
+  width: min(92vw, 560px);
+  padding: 24px;
+}
+dialog h2 {
+  color: var(--base0E);
+  font-size: 1.125rem;
+  margin-bottom: 16px;
+}
+dialog p {
+  color: var(--base06);
+}
+dialog::backdrop {
+  background: color-mix(in srgb, var(--base00) 84%, transparent);
+}
+dialog .actions {
+  justify-content: flex-end;
+}
+#notice {
+  position: fixed;
+  z-index: 7;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--base00);
+  color: var(--base0D);
+  border: 1px solid var(--base02);
+  padding: 8px 12px;
+  font-size: 0.875rem;
+  width: max-content;
+  max-width: 90vw;
+  pointer-events: none;
+}
+#notice:empty {
+  display: none;
+}
+@media (max-width: 1120px) {
+  .editor {
+    font-size: 0.8125rem;
+    --gutter-width: 36px;
+  }
+}
+@media (max-width: 900px) {
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    background: var(--base00);
+  }
+  html {
+    scroll-padding-top: 76px;
+  }
+  main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #theme {
+    grid-column: 1/-1;
+    border-left: 0;
+  }
+  .editor {
+    min-height: 428px;
+  }
+}
+@media (max-width: 690px) {
+  main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .panel + .panel {
+    border-left: 0;
+  }
+  #palette {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+  header {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 10px;
+  }
+  h1 {
+    font-size: 1rem;
+    gap: 8px;
+  }
+  .spec {
+    justify-self: end;
+    font-size: 0.8125rem;
+  }
+  .editor {
+    min-height: 320px;
+  }
+  body:has(textarea:focus) header {
+    position: static;
+  }
+}
+@media (max-width: 430px) {
+  header {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 10px;
+    padding-block: 6px;
+  }
+  .spec {
+    grid-row: 2;
+    justify-self: start;
+  }
+  #reset {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+@media (forced-colors: active) {
+  textarea {
+    color: CanvasText;
+  }
+  .numbers[data-error-line]::after {
+    text-decoration: underline;
+  }
+  .editor:focus-within::after {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+  .swatch {
+    forced-color-adjust: none;
+  }
+}

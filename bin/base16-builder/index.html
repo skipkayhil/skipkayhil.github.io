@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2b2e3b">
+<title>Base16 Builder</title>
+<meta name="description" content="Turn a Base16 scheme and a Mustache template into a theme in your browser.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.svg">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<!-- IconWrench, IconCheck and IconX by Pierre Computer Company (2026).
+     Apache-2.0; see vendor/pierre-icons.LICENSE.
+     Source: https://github.com/pierrecomputer/icons/tree/main/svg
+     Adapted to use Harmonic Evil colors; wrench viewBox padded. Geometry and opacity preserved. -->
+<svg class="icon-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="icon-check" viewBox="0 0 16 16">
+    <path d="M13.8551 3.17382C14.1733 3.439 14.2163 3.91192 13.9512 4.23013L6.86783 12.7301C6.73293 12.892 6.53616 12.9897 6.32565 12.9992C6.11515 13.0088 5.91034 12.9293 5.76134 12.7803L2.21967 9.23865C1.92678 8.94576 1.92678 8.47088 2.21967 8.17799C2.51256 7.8851 2.98744 7.8851 3.28033 8.17799L6.24127 11.1389L12.7988 3.26985C13.064 2.95164 13.5369 2.90865 13.8551 3.17382Z"/>
+  </symbol>
+  <symbol id="icon-error" viewBox="0 0 16 16">
+    <path d="M3.21967 3.21967C3.51256 2.92678 3.98744 2.92678 4.28033 3.21967L8 6.93934L11.7197 3.21967C12.0126 2.92678 12.4874 2.92678 12.7803 3.21967C13.0732 3.51256 13.0732 3.98744 12.7803 4.28033L9.06066 8L12.7803 11.7197C13.0732 12.0126 13.0732 12.4874 12.7803 12.7803C12.4874 13.0732 12.0126 13.0732 11.7197 12.7803L8 9.06066L4.28033 12.7803C3.98744 13.0732 3.51256 13.0732 3.21967 12.7803C2.92678 12.4874 2.92678 12.0126 3.21967 11.7197L6.93934 8L3.21967 4.28033C2.92678 3.98744 2.92678 3.51256 3.21967 3.21967Z"/>
+  </symbol>
+</svg>
+<header>
+  <h1><svg viewBox="-2 -2 20 20" aria-hidden="true"><path d="M12.505 6.38095C12.5913 6.40406 12.6833 6.3794 12.7465 6.31624L15.4381 3.62465C15.5683 3.49446 15.7887 3.54544 15.8356 3.7235C15.9429 4.13099 16 4.55882 16 5C16 7.76142 13.7614 10 11 10C10.1612 10 9.3707 9.79346 8.67648 9.42848L4.26777 15.2678C3.29146 16.2441 1.70854 16.2441 0.732233 15.2678C-0.244078 14.2915 -0.244078 12.7085 0.732233 11.7322L6.57152 7.3235C6.20653 6.62929 6 5.83877 6 5C6 2.23858 8.23858 0 11 0C11.4417 0 11.87 0.0572718 12.2779 0.164795C12.4559 0.211717 12.5069 0.43212 12.3767 0.562294L9.68462 3.25438C9.62146 3.31754 9.59679 3.40959 9.61991 3.49586L10.1922 5.63184C10.2154 5.71811 10.2827 5.7855 10.369 5.80862L12.505 6.38095ZM3.49999 13.5C3.49999 12.9477 3.05227 12.5 2.49999 12.5C1.9477 12.5 1.49999 12.9477 1.49999 13.5C1.49999 14.0523 1.9477 14.5 2.49999 14.5C3.05227 14.5 3.49999 14.0523 3.49999 13.5Z"/></svg>Base16 Builder</h1>
+  <a class="spec" aria-label="Base16 spec v1.0.0" href="https://github.com/chriskempson/base16/blob/main/builder.md" target="_blank" rel="noopener noreferrer">base16 v1.0.0</a>
+  <button id="reset" title="Restore the example" disabled>Reset</button>
+</header>
+<main>
+  <section id="palette" aria-label="Live palette">
+    <div class="swatch" data-base="base00" role="img" aria-label="base00"><span>00</span></div>
+    <div class="swatch" data-base="base01" role="img" aria-label="base01"><span>01</span></div>
+    <div class="swatch" data-base="base02" role="img" aria-label="base02"><span>02</span></div>
+    <div class="swatch" data-base="base03" role="img" aria-label="base03"><span>03</span></div>
+    <div class="swatch" data-base="base04" role="img" aria-label="base04"><span>04</span></div>
+    <div class="swatch" data-base="base05" role="img" aria-label="base05"><span>05</span></div>
+    <div class="swatch" data-base="base06" role="img" aria-label="base06"><span>06</span></div>
+    <div class="swatch" data-base="base07" role="img" aria-label="base07"><span>07</span></div>
+    <div class="swatch" data-base="base08" role="img" aria-label="base08"><span>08</span></div>
+    <div class="swatch" data-base="base09" role="img" aria-label="base09"><span>09</span></div>
+    <div class="swatch" data-base="base0A" role="img" aria-label="base0A"><span>0A</span></div>
+    <div class="swatch" data-base="base0B" role="img" aria-label="base0B"><span>0B</span></div>
+    <div class="swatch" data-base="base0C" role="img" aria-label="base0C"><span>0C</span></div>
+    <div class="swatch" data-base="base0D" role="img" aria-label="base0D"><span>0D</span></div>
+    <div class="swatch" data-base="base0E" role="img" aria-label="base0E"><span>0E</span></div>
+    <div class="swatch" data-base="base0F" role="img" aria-label="base0F"><span>0F</span></div>
+  </section>
+  <section class="panel">
+    <div class="heading"><h2><label for="yaml">Scheme</label></h2><span class="validation" role="status" id="yamlStatus">
+      <span class="valid-status" title="Valid scheme"><svg aria-hidden="true" viewBox="0 0 16 16"><use href="#icon-check"/></svg><span class="visually-hidden">Valid scheme</span></span>
+      <button type="button" class="diagnostic-button" aria-haspopup="dialog" aria-controls="diagnostic"><svg aria-hidden="true" viewBox="0 0 16 16"><use href="#icon-error"/></svg><span class="validation-message"></span></button>
+    </span></div>
+    <!-- https://github.com/skipkayhil/base16-harmonic-evil-scheme -->
+    <div class="editor"><pre class="numbers" aria-hidden="true"></pre><textarea id="yaml" aria-describedby="yamlStatus" placeholder="Paste your Base16 YAML here…" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off">---
+scheme: Harmonic Evil
+author: skipkayhil
+base00: 2b2e3b
+base01: 474a58
+base02: '666978'
+base03: '808393'
+base04: b5b9ca
+base05: cacedf
+base06: dfe3f4
+base07: f0f3ff
+base08: fc8083
+base09: fba581
+base0A: e3cd94
+base0B: a9c470
+base0C: 92ddce
+base0D: 9fd5fc
+base0E: afb5ff
+base0F: f0a1d6</textarea></div>
+  </section>
+  <section class="panel">
+    <div class="heading"><h2><label for="mustache">Template</label></h2><span class="validation" role="status" id="templateStatus">
+      <span class="valid-status" title="Valid template"><svg aria-hidden="true" viewBox="0 0 16 16"><use href="#icon-check"/></svg><span class="visually-hidden">Valid template</span></span>
+      <button type="button" class="diagnostic-button" aria-haspopup="dialog" aria-controls="diagnostic"><svg aria-hidden="true" viewBox="0 0 16 16"><use href="#icon-error"/></svg><span class="validation-message"></span></button>
+    </span></div>
+    <div class="editor"><pre class="numbers" aria-hidden="true"></pre><textarea id="mustache" aria-describedby="templateStatus" placeholder="Paste your Mustache template here…" autocapitalize="off" autocomplete="off" spellcheck="false" wrap="off">/* {{scheme-name}} */
+:root {
+  --base00: #{{base00-hex}};
+  --base01: #{{base01-hex}};
+  --base02: #{{base02-hex}};
+  --base03: #{{base03-hex}};
+  --base04: #{{base04-hex}};
+  --base05: #{{base05-hex}};
+  --base06: #{{base06-hex}};
+  --base07: #{{base07-hex}};
+  --base08: #{{base08-hex}};
+  --base09: #{{base09-hex}};
+  --base0A: #{{base0A-hex}};
+  --base0B: #{{base0B-hex}};
+  --base0C: #{{base0C-hex}};
+  --base0D: #{{base0D-hex}};
+  --base0E: #{{base0E-hex}};
+  --base0F: #{{base0F-hex}};
+}</textarea></div>
+  </section>
+  <section class="panel" id="theme">
+    <div class="heading"><h2><label for="output">Theme</label></h2><div class="actions"><button id="copy" title="Copy theme" disabled>Copy</button><button id="download" title="Download theme" disabled>Download</button></div></div>
+    <div class="editor"><pre class="numbers" aria-hidden="true"></pre><textarea id="output" readonly placeholder="Your theme appears when both inputs are valid." spellcheck="false" wrap="off"></textarea></div>
+  </section>
+</main>
+<dialog id="diagnostic" aria-labelledby="diagnostic-title" aria-describedby="diagnostic-message">
+  <h2 id="diagnostic-title">Validation error</h2>
+  <pre id="diagnostic-message"></pre>
+  <form method="dialog" class="actions"><button class="primary">Close</button></form>
+</dialog>
+<dialog id="confirmReset" aria-labelledby="reset-title">
+  <h2 id="reset-title">Restore the example?</h2><p>This will replace your scheme and template.</p>
+  <form method="dialog" class="actions"><button value="cancel">Cancel</button><button class="primary" value="reset">Reset</button></form>
+</dialog>
+<div id="notice" role="status"></div>
+</body>
+</html>
